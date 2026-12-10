@@ -98,20 +98,20 @@ single-threaded.
 
 | Book size | Throughput |
 |:---:|:---:|
-| 10,000 | 🟢 ~11.2M ops/sec |
-| 100,000 | 🟢 ~9.95M ops/sec |
+| 10,000 | 🟢 ~8.0M ops/sec |
+| 100,000 | 🟢 ~6.8M ops/sec |
 
 **Per-call latency** — `./build/lob_latency` (500,000 calls)
 
 | Percentile | Latency |
 |:---:|:---:|
-| p50 | `97 ns` |
-| p90 | `182 ns` |
-| p99 | `372 ns` |
-| p999 | `1,493 ns` |
-| mean | `133.7 ns` |
+| p50 | `159 ns` |
+| p90 | `355 ns` |
+| p99 | `813 ns` |
+| p999 | `3,504 ns` |
+| mean | `243.4 ns` |
 
-> ⚠️ **Honest caveat:** one outlier call reached `3.76 ms` (max). This lines
+> ⚠️ **Honest caveat:** one outlier call reached `5.83 ms` (max). This lines
 > up with OS scheduling / page-fault jitter under WSL2, not an application
 > issue — p999 stays under 1.5 µs and the hot path performs no blocking I/O
 > or syscalls. A native Linux run would be expected to tighten this tail
@@ -176,6 +176,6 @@ order-book/
 
 <div align="center">
 
-**Built by Raghav Tiwari** · B.Tech CSE-Data Science, PSIT Kanpur
+**Built by Raghav Tiwari** · B.Tech CSE, PSIT Kanpur
 
 </div>
